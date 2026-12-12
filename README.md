@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Darren Ellaway Roofing: website
 
-## Getting Started
+A one-page marketing site for Darren Ellaway Roofing, a roofing company in Cardiff. It is built with Next.js 16 (App Router), TypeScript, Tailwind CSS v4 and Lucide icons.
 
-First, run the development server:
+## Running it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build && npm start   # production build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Copy `.env.example` to `.env.local` and set:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | The live domain. Used for canonical links, Open Graph tags, `sitemap.xml` and `robots.txt`. |
+| `NEXT_PUBLIC_CONTACT_ENDPOINT` | Optional form backend that accepts a JSON POST, such as a Formspree form URL. While it is unset, the quote form validates input but sends nothing, and it tells the visitor so. |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Where the content lives
 
-## Learn More
+| File | What it holds |
+| --- | --- |
+| `src/data/site.ts` | Verified business facts, navigation and the five services |
+| `src/data/reviews.ts` | Customer reviews. **Empty until real MyBuilder reviews are added, word for word.** |
+| `src/data/gallery.ts` | Gallery images and before-and-after pairs |
+| `src/data/credits.ts` | Attribution for licensed photography, shown at `/credits` |
 
-To learn more about Next.js, take a look at the following resources:
+## Content rules
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Only verified details are published:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- The business name and limited company name
+- Cardiff as the location
+- The 4.9/5 MyBuilder rating from 46 reviews
+- Free quotations
+- The five advertised services
 
-## Deploy on Vercel
+**Not on the site, because nobody has confirmed them yet:**
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- A phone number, email address or street address
+- Years trading, qualifications, guarantees or team size
+- Any review text
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Visitors are sent to Facebook and MyBuilder to make contact.
+
+### Adding real reviews
+
+Copy reviews **word for word** from the [MyBuilder profile](https://www.mybuilder.com/profile/darren_ellaway_roofing) into `src/data/reviews.ts`. Use the reviewer's name, job title and date exactly as MyBuilder shows them. Once that list has entries, the Reviews section switches automatically to a grid of review cards.
+
+### Adding genuine project photos
+
+1. Put the photos in `public/images/projects/`.
+2. Add each one to `galleryItems` with `illustrative: false`.
+3. Remove the stock entries.
+
+Once every item is genuine, the gallery heading changes to "Recent Roofing Projects" and the "Illustrative" labels disappear. Matching before-and-after photos of the same job go in `beforeAfterPairs`, and a comparison slider then appears automatically.
+
+### Photography
+
+The current images are licensed from Wikimedia Commons. They are CC0, public domain, CC BY or CC BY-SA. Every image is labelled as illustrative and none is presented as the business's own work. The CC BY and CC BY-SA licences require the `/credits` page and its footer link to stay published while those images are used.
